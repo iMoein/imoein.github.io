@@ -246,14 +246,16 @@
     }
   };
   const projectVisual = {
-    'FARVAH / Smart Coffee': {monogram:'F',skin:'coffee'},
+    'FARVAH / Smart Coffee': {monogram:'F',skin:'coffee',src:'/assets/logo/farvah-official.svg'},
+    'Whisper Local': {monogram:'W',skin:'whisper'},
     'Device Sync': {monogram:'↔',skin:'sync'},
-    'AI Detector': {monogram:'AI',skin:'ai'},
+    'AI Detector': {monogram:'AI',skin:'ai',src:'/assets/icons/ai-detector.svg'},
     'QR Code Studio': {monogram:'QR',skin:'qr'},
-    'TIME': {monogram:'◷',skin:'time'}
+    'TIME': {monogram:'◷',skin:'time',src:'/assets/icons/time.svg'}
   };
-  const createTimeCard = (item) => {
-    const card = node('article', 'landing-time-card');
+  const createFeaturedCard = (item) => {
+    const nativeApp = item.previewType === "app";
+    const card = node('article', 'landing-time-card' + (nativeApp ? ' landing-featured-app' : ''));
     const copy = node('div', 'landing-time-copy');
     const kicker = node('span', 'landing-time-kicker', currentCopy().projectTag);
     const title = node('h3', 'landing-time-title', item.title);
@@ -265,9 +267,10 @@
       highlights.append(feature);
     });
     const actions = node('div', 'landing-time-actions');
-    const appUrl = validHref(item.url) ? item.url : null;
+    const destination = item.featuredUrl || item.url;
+    const appUrl = validHref(destination) ? destination : null;
     if (appUrl) {
-      const visit = makeLink(appUrl, currentCopy().timeVisit + ' ↗',
+      const visit = makeLink(appUrl, (item.featuredVisit || currentCopy().timeVisit) + ' ↗',
         'landing-time-button landing-time-primary');
       if (appUrl.startsWith('https://')) {
         visit.target = '_blank';
@@ -275,9 +278,20 @@
       }
       actions.append(visit);
     }
-    actions.append(makeLink(localHref('timeOverview'), currentCopy().timeOverview + ' ↗',
-      'landing-time-button landing-time-secondary'));
-    copy.append(kicker, title, summary, highlights, actions);
+    const secondary = makeLink(validHref(item.featuredSecondaryUrl) ? item.featuredSecondaryUrl : localHref('timeOverview'),
+      (item.featuredSecondaryLabel || currentCopy().timeOverview) + ' ↗', 'landing-time-button landing-time-secondary');
+    if (item.featuredSecondaryUrl && validHref(item.featuredSecondaryUrl)) {
+      secondary.target = '_blank'; secondary.rel = 'noopener noreferrer';
+    }
+    actions.append(secondary);
+    const heading = node('div', 'landing-featured-heading');
+    if (typeof item.featuredIcon === 'string' && /^\/assets\/[a-zA-Z0-9/_-]+\.(png|webp)$/.test(item.featuredIcon)) {
+      const icon = node('img','landing-featured-icon');
+      icon.src = item.featuredIcon; icon.alt = ''; icon.width = 64; icon.height = 64;
+      heading.append(icon);
+    }
+    heading.append(title);
+    copy.append(kicker, heading, summary, highlights, actions);
 
     const visual = node('div', 'landing-time-visual');
     const frame = node('div', 'landing-time-browser');
@@ -310,13 +324,25 @@
       /^\/?assets\/[a-zA-Z0-9/_-]+\.(webp|png|jpe?g)$/i.test(item.previewImage)
       && !item.previewImage.includes('..') ? item.previewImage : null;
     // Studio content uses root-relative URLs. Normalize both historic
-    // assets/foo.webp and current /assets/foo.webp without adding //.
-    if (preview) img.src = '/' + preview.replace(/^\/+/, '') + '?v=time-preview-20261115-r1';
+    // relative and root-relative asset paths without duplicating the slash.
+    if (preview) img.src = '/' + preview.replace(/^\/+/, '') + '?v=home-projects-20261210-r6';
     else img.src = '/assets/logo/imoein-symbol.webp';
-    img.alt = currentCopy().timePreviewAlt;
-    img.width = 1200;
-    img.height = 1047;
-    frame.append(bar, img);
+    img.alt = item.previewAlt || currentCopy().timePreviewAlt;
+    img.width = nativeApp ? 1380 : 1200;
+    img.height = nativeApp ? 892 : 1047;
+    if (!nativeApp) frame.append(bar);
+    const darkPreview = typeof item.previewImageDark === 'string' &&
+      /^\/?assets\/[a-zA-Z0-9/_-]+\.(webp|png|jpe?g)$/i.test(item.previewImageDark)
+      && !item.previewImageDark.includes('..') ? item.previewImageDark : null;
+    if (preview && darkPreview) {
+      img.classList.add('landing-preview-light');
+      const darkImage = img.cloneNode(false);
+      darkImage.classList.replace('landing-preview-light', 'landing-preview-dark');
+      darkImage.src = '/' + darkPreview.replace(/^\/+/, '') + '?v=home-projects-20261210-r6';
+      frame.append(img, darkImage);
+    } else {
+      frame.append(img);
+    }
     visual.append(frame);
     card.append(copy, visual);
     return card;
@@ -331,7 +357,7 @@
     }
     const selection=homeContent()?.projectSelection;
     const titles=Array.isArray(selection?.cardTitles)
-      ? selection.cardTitles : ['FARVAH / Smart Coffee','Device Sync','AI Detector'];
+      ? selection.cardTitles : ['TIME','FARVAH / Smart Coffee','AI Detector'];
     const chosen = titles.map(title=>items.find(item=>item.title===title)).filter(Boolean);
     const cards = chosen.map(item=>{
       const card = node('article','landing-project-card');
@@ -339,6 +365,11 @@
       const header = node('div','landing-project-head');
       const icon = node('span','landing-project-icon is-'+art.skin,art.monogram);
       icon.setAttribute('aria-hidden','true');
+      if (art.src) {
+        const image = node('img','landing-project-symbol');
+        image.src = art.src; image.alt = ''; image.width = 60; image.height = 60;
+        icon.replaceChildren(image);
+      }
       const typ = node('div','landing-project-type');
       typ.append(node('span','landing-project-eyebrow',currentCopy().projectTag),node('h3','',item.title));
       header.append(icon,typ);
@@ -358,9 +389,9 @@
       card.append(header,description,foot);
       return card;
     });
-    const featuredTitle=selection?.featuredTitle ?? 'TIME';
-    const time = featuredTitle ? items.find(item => item.title === featuredTitle) : null;
-    grid.replaceChildren(...(time ? [createTimeCard(time)] : []), ...cards);
+    const featuredTitle=selection?.featuredTitle ?? 'Whisper Local';
+    const featured = featuredTitle ? items.find(item => item.title === featuredTitle) : null;
+    grid.replaceChildren(...(featured ? [createFeaturedCard(featured)] : []), ...cards);
   };
   const updateSocial = () => {
     const links = siteData?.socialLinks || [];
@@ -526,7 +557,7 @@
   });
   // First paint is localized without waiting for either content request.
   renderLocale();
-  fetch('/resume/site-data.json?v=time-preview-20261115-r1', {cache:'no-cache'})
+  fetch('/resume/site-data.json?v=home-projects-20261210-r6', {cache:'no-cache'})
     .then(response=>response.ok?response.json():Promise.reject())
     .then(data=>{
       siteData=data;

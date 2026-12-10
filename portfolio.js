@@ -97,7 +97,8 @@ const renderSchema = (content) => {
       itemListElement: content.projects.map((project, i) => ({
         "@type":"ListItem", position:i+1,
         item:{"@type":"CreativeWork",name:project.title,description:project.description,
-              creator:{"@id":"https://imoein.com/#person"}}
+              creator:{"@id":"https://imoein.com/#person"},
+              ...(project.url?.startsWith("https://") ? {url:project.url} : {})}
       }))
     }
   });
@@ -138,6 +139,15 @@ const renderProjects = (content) => {
       article.append(number, title, subtitle, description);
     } else {
       article.append(number, title, description);
+    }
+    if (typeof project.url === "string" && project.url.startsWith("https://")) {
+      const link = document.createElement("a");
+      link.className = "portfolio-case-link";
+      link.href = project.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = state.locale === "fa" ? "مشاهده محصول ↗" : "Visit product ↗";
+      article.appendChild(link);
     }
     target.appendChild(article);
   });
@@ -201,7 +211,7 @@ const setLocale = (locale) => {
   window.location.assign((locale === "en" ? "/en/" : "/") + "portfolio.html" + window.location.hash);
 };
 
-fetch("/portfolio.json", {cache:"no-cache"})
+fetch("/portfolio.json?v=whisper-case-20261210-r1", {cache:"no-cache"})
   .then((response) => {
     if (!response.ok) throw new Error("Portfolio data could not be loaded.");
     return response.json();

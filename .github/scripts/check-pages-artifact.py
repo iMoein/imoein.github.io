@@ -122,30 +122,41 @@ def validate_english_about_assets(site: Path) -> None:
 
 
 def validate_home_time_preview(site: Path) -> None:
-    """Avoid deploying the generic logo in place of TIME's actual screenshot."""
-    image = site / "assets/time-preview.webp"
-    if not image.is_file() or image.stat().st_size < 1000:
-        raise ValueError("TIME screenshot is not in the Pages artifact")
+    """Validate the configured featured project and every theme-specific preview."""
     data = json.loads((site / "resume/site-data.json").read_text(encoding="utf-8"))
-    for lang in ("fa", "en"):
-        entries = [p for p in data["locales"][lang]["independentProjects"]
-                   if p.get("title") == "TIME"]
-        if len(entries) != 1 or entries[0].get("previewImage") != "/assets/time-preview.webp":
-            raise ValueError("TIME public preview URL is missing or inconsistent in site data")
-
-    for filename in ("index.html", "en/index.html"):
-        html = (site / filename).read_text(encoding="utf-8")
-        if "/home.js?v=seo-lazy-20261117-r1" not in html:
-            raise ValueError("Homepage TIME image fix may be masked by cached home.js")
     script = (site / "home.js").read_text(encoding="utf-8")
-    if not re.search(r"""fetch\s*\(\s*(['"])/resume/site-data\.json\?v=time-preview-20261115-r1\1""", script):
-        raise ValueError("Homepage data URL may return a stale TIME preview path")
-    page = AssetAndLinkParser()
-    page.feed((site / "en/index.html").read_text(encoding="utf-8"))
-    screenshots = [img for img in page.images
-                   if "landing-time-screenshot" in img.get("class", "").split()]
-    if len(screenshots) != 1 or urlsplit(screenshots[0].get("src", "")).path != "/assets/time-preview.webp":
-        raise ValueError("English homepage is publishing a fallback instead of TIME's screenshot")
+    if not re.search(r"""fetch\s*\(\s*(['"])/resume/site-data\.json\?v=[A-Za-z0-9._-]+\1""", script):
+        raise ValueError("Homepage data URL must carry a cache version")
+    for lang, filename in (("fa", "index.html"), ("en", "en/index.html")):
+        title = data["landing"][lang]["projectSelection"].get("featuredTitle")
+        if not title:
+            continue
+        entries = [p for p in data["locales"][lang]["independentProjects"] if p.get("title") == title]
+        if len(entries) != 1:
+            raise ValueError("Featured project missing or duplicated: " + title)
+        item = entries[0]
+        expected = [item.get("previewImage")]
+        if item.get("previewImageDark"):
+            expected.append(item["previewImageDark"])
+        for src in expected:
+            if not src or not src.startswith("/assets/") or ".." in src.split("/"):
+                raise ValueError("Invalid featured preview path")
+            asset = site / src.lstrip("/")
+            if not asset.is_file() or asset.stat().st_size < 1000:
+                raise ValueError("Featured screenshot missing in Pages artifact: " + src)
+        html = (site / filename).read_text(encoding="utf-8")
+        if not re.search(r"/home\.js\?v=[A-Za-z0-9._-]+", html):
+            raise ValueError("Homepage home.js must carry a cache version")
+        page = AssetAndLinkParser()
+        page.feed(html)
+        screenshots = [img for img in page.images if "landing-time-screenshot" in img.get("class", "").split()]
+        actual = [urlsplit(img.get("src", "")).path for img in screenshots]
+        if actual != expected:
+            raise ValueError("Featured screenshot mismatch in " + filename + ": " + str(actual))
+        if len(expected) == 2:
+            for img, mode in zip(screenshots, ("light", "dark")):
+                if "landing-preview-" + mode not in img.get("class", "").split():
+                    raise ValueError("Missing featured preview theme class in " + filename)
 
 
 class SitemapHeadParser(HTMLParser):
@@ -962,8 +973,18 @@ def validate_structured_data(site: Path) -> None:
                 if item.get("@type") != "ListItem" or not item.get("item", {}).get("name"):
                     raise ValueError(f"Invalid ListItem: {file}")
                 dest = item["item"].get("url")
-                if dest and not local_path(site, dest).is_file():
-                    raise ValueError(f"Missing schema item destination: {file}")
+                if dest:
+                    project = item["item"]
+                    # Portfolio CreativeWork records may point to a separately hosted product.
+                    # Accept only the exact HTTPS product URL configured in the public portfolio.
+                    if canonical in {origin + "/portfolio.html", origin + "/en/portfolio.html"} and project.get("@type") == "CreativeWork":
+                        configured = json.loads((site / "portfolio.json").read_text(encoding="utf-8"))
+                        allowed = {p.get("url") for p in configured["locales"][lang]["projects"] if p.get("title") == project.get("name")}
+                        target = urlsplit(dest)
+                        if dest in allowed and target.scheme == "https" and target.hostname and target.netloc != HOST and not target.username and not target.password:
+                            continue
+                    if not local_path(site, dest).is_file():
+                        raise ValueError(f"Missing schema item destination: {file}")
             lists += 1
         else:
             if root.get("about", {}).get("@id") != person_id:

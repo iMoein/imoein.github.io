@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="955" height="749" viewBox="0 0 955 749" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+  <title id="title">FARVAH Logo Mark</title>
+  <desc id="desc">Refined luxury Iranian-inspired FARVAH brand symbol.</desc>
+  <defs>
+    <linearGradient id="farvahGold" gradientUnits="userSpaceOnUse" x1="84" y1="75" x2="870" y2="685">
+      <stop offset="0" stop-color="#E2C184"/>
+      <stop offset="0.28" stop-color="#C9954D"/>
+      <stop offset="0.5" stop-color="#B87333"/>
+      <stop offset="0.72" stop-color="#E2C184"/>
+      <stop offset="1" stop-color="#A9662E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Top diamond -->
+  <path fill="url(#farvahGold)" fill-rule="evenodd" d="
+    M477.5 32 L526 84 L477.5 134 L429 84 Z
+    M477.5 70 L491 84 L477.5 98 L464 84 Z"/>
+
+  <!-- Central stem and upward arms -->
+  <path fill="url(#farvahGold)" d="
+    M399 124
+    L384.5 140.5
+    C382.5 143 382.8 146.2 385.2 148.2
+    C421.2 176.7 443.7 203.3 456.1 234.2
+    C460.2 244.6 462 257.2 462 270
+    L462 699
+    L477.5 716
+    L493 699
+    L493 270
+    C493 257.2 494.8 244.6 498.9 234.2
+    C511.3 203.3 533.8 176.7 569.8 148.2
+    C572.2 146.2 572.5 143 570.5 140.5
+    L556 124
+    C522.6 148.1 497.1 176.4 480.3 208.9
+    C479.2 211.1 475.8 211.1 474.7 208.9
+    C457.9 176.4 432.4 148.1 399 124 Z"/>
+
+  <!-- Left wing and side pillar -->
+  <g id="leftSide" fill="url(#farvahGold)">
+    <path fill-rule="evenodd" d="
+      M34 199
+      L325 199
+      C370 199 406 234.5 406 277
+      L406 643
+      L376 611
+      L376 428
+      C376 409.1 360.9 394 342 394
+      L206 394
+      C169.8 394 141.7 374.2 123.8 340.1
+      C120.6 334.2 123.5 329 130.2 329
+      L158 329
+      C166.8 345.1 175.7 354.2 185.2 359.1
+      C190.2 361.7 195.9 363 202 363
+      L343 363
+      C355.6 363 366.9 367.2 376 375
+      L376 353
+      C376 328.7 356.8 312 330 312
+      L152 312
+      C124 312 101.5 300 87 279
+      L32 201 Z
+
+      M92 230
+      L328 230
+      C355 230 376 251.7 376 279
+      L376 298.5
+      C364.5 289 348.5 281 331 281
+      L150 281
+      C130.3 281 113.2 270.1 102.2 252.2
+      L92 234 Z"/>
+
+    <!-- Lower diagonal accent -->
+    <path d="
+      M220 435
+      L278 435
+      C276.1 447.5 280.2 458.2 289.2 467.7
+      L354 536.5
+      L354 585
+      L351.8 585
+      L220 441.5 Z"/>
+  </g>
+
+  <!-- Perfectly mirrored right side -->
+  <use href="#leftSide" transform="translate(955 0) scale(-1 1)"/>
+</svg>

@@ -249,6 +249,27 @@
           "period": "Oct 2026",
           "description": "QR design in 11 languages with SVG/PNG export.",
           "url": "https://qrcode.imoein.com/"
+        },
+        {
+          "title": "Whisper Local",
+          "period": "Dec 2026",
+          "description": "Open-source macOS app for offline AI transcription of audio and video, with Persian and English support, timestamped editing and on-device processing without uploading files.",
+          "url": "https://whisper.imoein.com/",
+          "homeSummary": "Whisper Local is a free, open-source app for Apple Silicon Macs that transcribes audio and video entirely offline. Persian-specialized models, noise reduction, timestamped editing and TXT/SRT export keep the transcription and review workflow on your device.",
+          "homeHighlights": [
+            "Offline Persian & English transcription",
+            "Noise reduction & timestamped editing",
+            "TXT & SRT export"
+          ],
+          "previewImage": "/assets/whisper/editor-en.webp",
+          "previewAlt": "Whisper Local English transcription editor",
+          "featuredIcon": "/assets/whisper/icon.png",
+          "featuredVisit": "Explore & download",
+          "featuredUrl": "https://whisper.imoein.com/en/",
+          "previewType": "app",
+          "featuredSecondaryUrl": "https://github.com/iMoein/whisper-local",
+          "featuredSecondaryLabel": "GitHub",
+          "previewImageDark": "/assets/whisper/editor-en-dark.webp"
         }
       ],
       "consulting": [
@@ -560,6 +581,27 @@
           "period": "مهر ۱۴۰۵",
           "description": "طراحی کد QR در ۱۱ زبان با خروجی SVG و PNG.",
           "url": "https://qrcode.imoein.com/"
+        },
+        {
+          "title": "Whisper Local",
+          "period": "آذر ۱۴۰۵",
+          "description": "اپلیکیشن متن‌باز مک برای تبدیل آفلاین صوت و ویدئو به متن با هوش مصنوعی، پشتیبانی از فارسی و انگلیسی و ویرایش متن زمان‌بندی‌شده؛ پردازش روی دستگاه بدون ارسال فایل به سرور.",
+          "url": "https://whisper.imoein.com/",
+          "homeSummary": "Whisper Local یک اپلیکیشن رایگان و متن‌باز برای مک‌های Apple Silicon است که صوت و ویدئو را بدون نیاز به اینترنت به متن تبدیل می‌کند. با مدل‌های تخصصی فارسی، حذف نویز، ویرایش زمان‌دار و خروجی TXT و SRT، فرایند رونویسی تا بازبینی در خود دستگاه انجام می‌شود.",
+          "homeHighlights": [
+            "رونویسی آفلاین فارسی و انگلیسی",
+            "حذف نویز و ویرایش زمان‌دار",
+            "خروجی TXT و SRT"
+          ],
+          "previewImage": "/assets/whisper/editor-fa.webp",
+          "previewAlt": "نمای واقعی ویرایشگر فارسی Whisper Local",
+          "featuredIcon": "/assets/whisper/icon.png",
+          "featuredVisit": "مشاهده و دانلود",
+          "featuredUrl": "https://whisper.imoein.com/",
+          "previewType": "app",
+          "featuredSecondaryUrl": "https://github.com/iMoein/whisper-local",
+          "featuredSecondaryLabel": "GitHub",
+          "previewImageDark": "/assets/whisper/editor-fa-dark.webp"
         }
       ],
       "consulting": [
@@ -1125,7 +1167,11 @@
     "farvahCafe": {
       "github": "https://github.com/iMoein/smart-coffee"
     },
-    "deviceSync": {}
+    "deviceSync": {},
+    "whisperLocal": {
+      "site": "https://whisper.imoein.com/",
+      "github": "https://github.com/iMoein/whisper-local"
+    }
   },
   "siteNavigation": {
     "fa": {
@@ -1224,10 +1270,10 @@
         "timeOverview": "/portfolio.html?lang=fa#live-projects"
       },
       "projectSelection": {
-        "featuredTitle": "TIME",
+        "featuredTitle": "Whisper Local",
         "cardTitles": [
+          "TIME",
           "FARVAH / Smart Coffee",
-          "Device Sync",
           "AI Detector"
         ]
       },
@@ -1303,10 +1349,10 @@
         "home": "/en/"
       },
       "projectSelection": {
-        "featuredTitle": "TIME",
+        "featuredTitle": "Whisper Local",
         "cardTitles": [
+          "TIME",
           "FARVAH / Smart Coffee",
-          "Device Sync",
           "AI Detector"
         ]
       },
