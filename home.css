@@ -144,6 +144,8 @@ html[lang="en"] .landing-story-body {direction:ltr;}
 .landing-project-icon.is-coffee {background:#f6e5cb;color:#9b651f;}
 .landing-project-icon.is-sync {background:#dce7ff;color:#396bc2;}
 .landing-project-icon.is-ai {background:#ece1fa;color:#8451b4;font-size:1.35rem;}
+.landing-project-icon.is-whisper {background:#dcebf7;color:#246795;}
+@media (min-width:981px) { .landing-independent-grid:has(> .landing-time-card):has(> .landing-project-card:nth-child(5):last-child) {grid-template-columns:repeat(2,minmax(0,1fr));} }
 .landing-project-type {min-width:0;}
 .landing-project-eyebrow {font-size:.71rem;color:#536e7b;}
 .landing-project-type h3 {margin:1px 0 0;font:850 1.15rem Inter,system-ui,sans-serif;color:#102a43;line-height:1.45;}
@@ -862,3 +864,23 @@ html[data-color-scheme="dark"] .landing-product-management > a:hover {background
     display:inline-flex; align-items:center; min-height:32px; max-width:100%;
   }
 }
+
+/* Native app spotlight: use the real macOS screenshot, without browser chrome. */
+.landing-featured-heading {display:flex;align-items:center;gap:14px;min-width:0;max-width:100%;}
+.landing-featured-icon {width:clamp(48px,6vw,64px);height:auto;flex:none;object-fit:contain;}
+.landing-featured-app .landing-time-title {font-size:clamp(1.7rem,3.8vw,2.85rem);letter-spacing:-.045em;overflow-wrap:anywhere;}
+.landing-featured-app .landing-time-browser {border:0;background:transparent;box-shadow:none;border-radius:12px;}
+.landing-featured-app .landing-time-screenshot {height:auto;width:100%;object-fit:contain;background:transparent;border-radius:12px;}
+.landing-project-icon.is-time {background:#d7f0e8;color:#158477;}
+@media(max-width:480px) {.landing-featured-heading {gap:10px;} .landing-featured-app .landing-time-title {font-size:1.75rem;}}
+
+/* Match the site's resolved light/dark theme, including automatic system mode. */
+.landing-time-screenshot.landing-preview-dark {display:none;}
+html[data-color-scheme="dark"] .landing-time-screenshot.landing-preview-light {display:none;}
+html[data-color-scheme="dark"] .landing-time-screenshot.landing-preview-dark {display:block;}
+
+.landing-project-symbol {display:block;width:100%;height:100%;object-fit:contain;}
+
+/* Preserve the official FARVAH mark and its proportions. */
+.landing-project-icon.is-coffee {background:#30251e;}
+.landing-project-icon.is-coffee .landing-project-symbol {width:82%;height:82%;object-fit:contain;}

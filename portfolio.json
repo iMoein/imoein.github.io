@@ -26,6 +26,7 @@
           "نمونه کار معین قزلباش",
           "مدیر محصول",
           "مدیر ارشد محصول فنی",
+          "Whisper Local",
           "Device Sync",
           "Farvah Cafe",
           "TIME",
@@ -40,6 +41,12 @@
         ]
       },
       "projects": [
+        {
+          "title": "Whisper Local",
+          "subtitle": "محصول مستقل | هوش مصنوعی محلی و اپلیکیشن macOS",
+          "description": "Whisper Local یک اپلیکیشن رایگان و متن‌باز برای تبدیل صوت و ویدئو به متن روی مک‌های Apple Silicon است که از نیاز به رونویسی و بازبینی سریع محتوای طولانی، به‌ویژه محتوای فارسی، شکل گرفت. راهکار محصول بر پردازش آفلاین، حفظ حریم خصوصی و کاهش کار دستی متمرکز است و از مدل‌های عمومی و تخصصی فارسی، شتاب‌دهی Metal، حذف نویز، ویرایش و بازبینی زمان‌دار، مدیریت پروژه و خروجی TXT و SRT پشتیبانی می‌کند. نقش من شامل تعریف مسئله و نیازمندی‌ها، طراحی تجربه کاربری دوزبانه، تدوین نقشه راه، تصمیم‌گیری درباره معماری پردازش محلی، هدایت توسعه با ابزارهای هوش مصنوعی، تست و بهبود مستمر محصول و انتشار عمومی نسخه‌های نرم‌افزار در GitHub بوده است.",
+          "url": "https://whisper.imoein.com/"
+        },
         {
           "title": "Device Sync",
           "subtitle": "",
@@ -138,6 +145,7 @@
           "Moein Ghezelbash portfolio",
           "Product Manager",
           "Technical Product Manager",
+          "Whisper Local",
           "Device Sync",
           "Farvah Cafe",
           "TIME",
@@ -152,6 +160,12 @@
         ]
       },
       "projects": [
+        {
+          "title": "Whisper Local",
+          "subtitle": "Independent product | On-device AI & macOS application",
+          "description": "Whisper Local is a free, open-source macOS application for transcribing audio and video on Apple Silicon Macs. It originated from the need to transcribe and review long recordings efficiently, particularly Persian-language content. The product focuses on offline processing, privacy and reducing manual work, with general and Persian-specialized speech models, Metal acceleration, noise reduction, timestamped editing and review, project management, and TXT/SRT export. My role covers problem and requirements definition, bilingual UX design, product roadmapping, local-processing architecture decisions, AI-assisted development, testing, continuous product improvement, and public software releases on GitHub.",
+          "url": "https://whisper.imoein.com/en/"
+        },
         {
           "title": "Device Sync",
           "subtitle": "",

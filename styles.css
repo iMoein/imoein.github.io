@@ -3307,3 +3307,9 @@ html[lang="fa"] .site-navigation .primary-nav-links a {
 @media (max-width: 365px) {
   .site-navigation .primary-nav-links a { font-size: .66rem; padding-inline: 0; }
 }
+
+.portfolio-case-link {display:inline-flex;align-items:center;margin-top:16px;font-weight:750;color:var(--primary);text-decoration:underline;text-underline-offset:4px;}
+
+.public-project-mark.is-farvah {background:#30251e;}
+html[data-color-scheme="dark"] .public-project-mark.is-farvah {background:#30251e;}
+.public-project-mark.is-farvah img {width:82%;height:82%;object-fit:contain;}
